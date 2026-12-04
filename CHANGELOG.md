@@ -1,3 +1,7 @@
+# Unreleased
+
+- Require Dart 3.0 or later.
+
 # 2.2.3 (2024-06-02)
 
 - Improve performance by working around the issue [BigInt.gcd() is really slow](https://github.com/dart-lang/sdk/issues/46180) with a custom `gcd` implementation based on [Euclidean algorithm](https://en.wikipedia.org/wiki/Euclidean_algorithm).
