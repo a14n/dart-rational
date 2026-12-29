@@ -282,7 +282,18 @@ class Rational implements Comparable<Rational> {
   /// If the number is not representable as a [double], an approximation is
   /// returned. For numerically large integers, the approximation may be
   /// infinite.
-  double toDouble() => numerator / denominator;
+  double toDouble() {
+    final n = numerator.toDouble();
+    final d = denominator.toDouble();
+    if (n.isFinite && d.isFinite) return n / d;
+    // One of them is too large for a double, but the quotient may not be: parse
+    // its first 20 or more digits instead.
+    final length = denominator.toString().length;
+    var scale = 20 + length - numerator.abs().toString().length;
+    if (scale < 0) scale = 0;
+    return double.parse(
+        '${numerator * _i10.pow(scale) ~/ denominator}e-$scale');
+  }
 
   /// Returns `this` to the power of [exponent].
   ///

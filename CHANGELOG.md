@@ -1,3 +1,7 @@
+# Unreleased
+
+- Fix `toDouble()` returning `NaN` or `0.0` when the numerator or denominator is too large for a `double`.
+
 # 2.3.0 (2026-12-04)
 
 - Require Dart 3.0 or later.
