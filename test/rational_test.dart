@@ -222,6 +222,16 @@ void main() {
     expectThat(p('-2.51').toDouble()).equals(-2.51);
     expectThat(p('-2').toDouble()).equals(-2.0);
   });
+  test('toDouble() with a numerator or denominator too large for a double', () {
+    final big = BigInt.from(10).pow(400);
+    expectThat(Rational(big + BigInt.one, big).toDouble()).equals(1.0);
+    expectThat(Rational(-big, big * BigInt.from(4) + BigInt.one).toDouble())
+        .equals(-0.25);
+    expectThat(Rational(BigInt.one, BigInt.from(10).pow(310)).toDouble())
+        .equals(1e-310);
+    expectThat(Rational(big, BigInt.from(3)).toDouble())
+        .equals(double.infinity);
+  });
   test('pow', () {
     expectThat(p('100').pow(0)).equals(p('1'));
     expectThat(p('100').pow(1)).equals(p('100'));
